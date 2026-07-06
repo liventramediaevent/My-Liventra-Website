@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIVENTRA MEDIA - Live Streaming Platform</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #0b0b0b;
+            --accent-color: #d4af37; /* Gold accent */
+            --text-main: #ffffff;
+            --text-muted: #aaaaaa;
+            --red-live: #ff0000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .nav-links a {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            border-bottom: 1px solid #1a1a1a;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .header-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        .social-icons a {
+            color: var(--text-main);
+            margin-left: 15px;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SPLIT SCREEN --- */
+        .hero {
+            padding: 40px 0;
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-left .live-badge {
+            background-color: var(--red-live);
+            color: white;
+            padding: 5px 15px;
+            font-weight: bold;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .hero-left h1 {
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .hero-left h2 {
+            font-size: 16px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .hero-left h2 span {
+            color: var(--accent-color);
+        }
+
+        .hero-left p {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 16px;
+            max-width: 400px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-color);
+            color: #000;
+        }
+
+        .btn-gold:hover {
+            background-color: #fff;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Video Streaming Centerpiece */
+        .hero-right {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            background-color: #050505;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .chat-container {
+            border-left: 1px solid #1a1a1a;
+            height: 100%;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-container iframe {
+            width: 100%;
+            flex-grow: 1;
+            border: none;
+        }
+
+        /* --- FEATURES ROW --- */
+        .features-row {
+            padding: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            border-top: 1px solid #111;
+            border-bottom: 1px solid #111;
+            margin-top: 20px;
+        }
+
+        .feature-box {
+            background-color: var(--card-bg);
+            border: 1px solid #151515;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        .feature-box i {
+            color: var(--accent-color);
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .feature-box p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* --- SECTION HEADINGS --- */
+        .section-title {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 60px 0 30px 0;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            margin-left: 15px;
+            width: 80px;
+            height: 1px;
+            background-color: var(--accent-color);
+        }
+
+        /* --- EVENTS GRID --- */
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .event-card {
+            background-color: var(--card-bg);
+            border: 1px solid #151515;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .event-img {
+            width: 100%;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .date-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(0,0,0,0.85);
+            border: 1px solid var(--accent-color);
+            padding: 5px 10px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .date-badge .month {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            display: block;
+        }
+
+        .date-badge .day {
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+        }
+
+        .event-info {
+            padding: 20px;
+        }
+
+        .event-info h3 {
+            font-size: 15px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        .event-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .event-meta span i {
+            color: var(--accent-color);
+            margin-right: 8px;
+            width: 14px;
+        }
+
+        /* --- GALLERY GRID --- */
+        .gallery-section {
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 140px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 4px;
+            border: 1px solid #1a1a1a;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: var(--accent-color);
+        }
+
+        /* --- FOOTER SECTION --- */
+        footer {
+            background-color: #030303;
+            border-top: 1px solid #111;
+            margin-top: 80px;
+            padding: 60px 0 30px 0;
+            font-size: 14px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--text-main);
+        }
+
+        .contact-info li {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info li i {
+            color: var(--accent-color);
+            width: 15px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #111;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* --- RESPONSIVE ADAPTABILITY --- */
+        @media (max-width: 992px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-right { grid-template-columns: 1fr; }
+            .chat-container { border-left: none; border-top: 1px solid #1a1a1a; height: 300px; }
+            .features-row { grid-template-columns: repeat(2, 1fr); }
+            .events-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .features-row, .events-grid, .gallery-grid, .footer-grid { grid-template-columns: 1fr; }
+            .header-wrap { flex-direction: column; gap: 15px; }
+            .nav-links { gap: 15px; }
+            .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-wrap">
+            <div class="logo">LIVE<span>NTRA</span></div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Events</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="social-icons">
+                <a href="https://youtube.com/channel/UCLeBqaOXvbonWYYhr9MdHTA" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- HERO SPLIT SCREEN INTERFACE -->
+        <section class="hero">
+            <div class="hero-left">
+                <span class="live-badge"><i class="fas fa-circle" style="font-size:10px; margin-right:5px; vertical-align: middle;"></i> Live Now</span>
+                <h1>LIVENTRA</h1>
+                <h2>Youtube <span>Live</span> Streaming Platform</h2>
+                <p>We bring events closer to you. Weddings, Church Services, Special Events, Cultural Programs and more – LIVE in HD.</p>
+                <div class="btn-group">
+                    <a href="https://youtube.com/channel/UCLeBqaOXvbonWYYhr9MdHTA?sub_confirmation=1" target="_blank" class="btn btn-gold"><i class="fab fa-youtube"></i> Subscribe</a>
+                    <a href="https://youtube.com/channel/UCLeBqaOXvbonWYYhr9MdHTA" target="_blank" class="btn btn-outline">Our Channel</a>
+                </div>
+            </div>
+            
+            <div class="hero-right">
+                <!-- Video Player Frame -->
+                <div class="video-container">
+                    <!-- Configured dynamically with your Channel ID to capture active streams -->
+                    <iframe src="https://www.youtube.com/embed/live_stream?channel=UCLeBqaOXvbonWYYhr9MdHTA" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <!-- Chat Window Frame -->
+                <div class="chat-container">
+                    <!-- Security handshake synced directly to liventramedia.in -->
+                    <iframe src="https://www.youtube.com/live_chat?v=YOUR_LIVE_VIDEO_ID&embed_domain=liventramedia.in" frameborder="0"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- VALUE INDICATORS -->
+        <section class="features-row">
+            <div class="feature-box">
+                <i class="fas fa-broadcast-tower"></i>
+                <h3>Live Streaming</h3>
+                <p>High quality live streaming of your favorite events.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fab fa-youtube"></i>
+                <h3>YouTube Platform</h3>
+                <p>Broadcasting directly on YouTube with global reach.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-hd-square"></i>
+                <h3>HD Quality</h3>
+                <p>Crystal clear video and audio experience.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-users"></i>
+                <h3>Connect Everywhere</h3>
+                <p>Watch on any device, anytime, anywhere.</p>
+            </div>
+        </section>
+
+        <!-- UPCOMING TIMELINE GRID -->
+        <section>
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                
+                <div class="event-card">
+                    <div class="event-img" style="background-image: url('https://picsum.photos/400/300?random=1');">
+                        <div class="date-badge"><span class="month">May</span><span class="day">25</span></div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Sunday Worship Service</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-calendar-alt"></i> Sun, 25 May 2026</span>
+                            <span><i class="far fa-clock"></i> 10:00 AM IST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img" style="background-image: url('https://picsum.photos/400/300?random=2');">
+                        <div class="date-badge"><span class="month">Jun</span><span class="day">02</span></div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Wedding Live Broadcast</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-calendar-alt"></i> Tue, 02 Jun 2026</span>
+                            <span><i class="far fa-clock"></i> 06:00 PM IST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img" style="background-image: url('https://picsum.photos/400/300?random=3');">
+                        <div class="date-badge"><span class="month">Jun</span><span class="day">15</span></div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Youth Conference</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-calendar-alt"></i> Mon, 15 Jun 2026</span>
+                            <span><i class="far fa-clock"></i> 05:00 PM IST</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-img" style="background-image: url('https://picsum.photos/400/300?random=4');">
+                        <div class="date-badge"><span class="month">Jun</span><span class="day">29</span></div>
+                    </div>
+                    <div class="event-info">
+                        <h3>Special Night Service</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-calendar-alt"></i> Mon, 29 Jun 2026</span>
+                            <span><i class="far fa-clock"></i> 07:00 PM IST</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PHOTOGRAPHY HUB -->
+        <section class="gallery-section">
+            <h2 class="section-title" style="display: block; text-align: left;">Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" style="background-image: url('https://picsum.photos/300/200?random=10');"></div>
+                <div class="gallery-item" style="background-image: url('https://picsum.photos/300/200?random=11');"></div>
+                <div class="gallery-item" style="background-image: url('https://picsum.photos/300/200?random=12');"></div>
+                <div class="gallery-item" style="background-image: url('https://picsum.photos/300/200?random=13');"></div>
+                <div class="gallery-item" style="background-image: url('https://picsum.photos/300/200?random=14');"></div>
+            </div>
+            <a href="#" class="btn btn-outline" style="display: inline-block; margin-top: 10px;">View More Photos</a>
+        </section>
+    </div>
+
+    <!-- FOOTER ARCHITECTURE -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 15px;">LIVE<span>NTRA</span></div>
+                <p style="color: var(--text-muted); font-size: 13px;">YOUTUBE LIVE STREAMING PLATFORM</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Events</a></li>
+                    <li><a href="#">Gallery</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <ul class="contact-info">
+                    <li><i class="fas fa-phone-alt"></i> +91 999 000 0000</li>
+                    <li><i class="far fa-envelope"></i> info@liventramedia.in</li>
+                    <li><i class="fas fa-globe"></i> liventramedia.in</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Kerala, India</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons" style="margin-bottom: 20px; display: block;">
+                    <a href="https://youtube.com/channel/UCLeBqaOXvbonWYYhr9MdHTA" target="_blank" style="margin-left: 0; margin-right: 15px;"><i class="fab fa-youtube"></i></a>
+                    <a href="#" style="margin-left: 0; margin-right: 15px;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="margin-left: 0; margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="margin-left: 0; margin-right: 15px;"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p style="color: var(--text-muted); font-size: 13px;">Subscribe to our YouTube channel and never miss a live stream!</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© 2026 LIVENTRA MEDIA. All Rights Reserved.</span>
+            <span>liventramedia.in</span>
+        </div>
+    </footer>
+
+</body>
+</html>

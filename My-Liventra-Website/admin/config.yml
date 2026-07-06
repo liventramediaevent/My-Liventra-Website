@@ -1,0 +1,42 @@
+backend:
+  name: github
+  repo: YOUR_GITHUB_USERNAME/YOUR_REPO_NAME # Update this to your GitHub repo
+  branch: main
+
+media_folder: "assets/images"
+public_folder: "/assets/images"
+
+collections:
+  - name: "homepage"
+    label: "Homepage Content"
+    files:
+      - file: "index.html"
+        label: "Main Landing Page"
+        name: "index"
+        fields:
+          - { label: "Hero Main Heading", name: "hero_title", widget: "string", default: "LIVENTRA" }
+          - { label: "About Text Description", name: "about_text", widget: "text" }
+          
+          - label: "Upcoming Events List"
+            name: "upcoming_events"
+            widget: "list"
+            fields:
+              - { label: "Event Title", name: "title", widget: "string" }
+              - { label: "Event Month", name: "month", widget: "string" }
+              - { label: "Event Day", name: "day", widget: "string" }
+              - { label: "Full Date String", name: "date_str", widget: "string" }
+              - { label: "Time Schedule", name: "time_str", widget: "string" }
+              - { label: "Banner Image", name: "image", widget: "image" }
+
+          - label: "Photo Gallery Grid"
+            name: "gallery_photos"
+            widget: "list"
+            field: { label: "Photo Asset", name: "photo", widget: "image" }
+
+          - label: "Contact Channel Settings"
+            name: "contact_details"
+            widget: "object"
+            fields:
+              - { label: "Phone Number", name: "phone", widget: "string" }
+              - { label: "Support Email Address", name: "email", widget: "string" }
+              - { label: "Location Text", name: "location", widget: "string" }
